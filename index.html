@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTI Group | Defense Equipment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        body {
+            background-color: #f9fafb;
+            color: #1f2937;
+        }
+        /* 导航栏 */
+        .header {
+            background: white;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .logo img {
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+        }
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e40af;
+        }
+        .menu-btn {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+        }
+        .menu-btn span {
+            width: 100%;
+            height: 2px;
+            background: #1f2937;
+            border-radius: 1px;
+        }
+        /* 英雄区 */
+        .hero {
+            padding: 4rem 1.5rem;
+            text-align: center;
+            background: white;
+        }
+        .hero h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.125rem;
+            color: #4b5563;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+        /* 分类标签 */
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            padding: 0 1.5rem;
+        }
+        .category-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 999px;
+            font-size: 1rem;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .category-btn.active {
+            background: #1e40af;
+            color: white;
+        }
+        .category-btn:not(.active) {
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+        .category-btn:not(.active):hover {
+            background: #e5e7eb;
+        }
+        /* 产品列表 */
+        .products {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+        .product-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            background: #e5e7eb;
+        }
+        .product-info {
+            padding: 1.5rem;
+        }
+        .product-info h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+        .product-info .desc {
+            font-size: 1rem;
+            color: #4b5563;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+        .specs {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+        }
+        .spec-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+        .spec-value {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #1f2937;
+        }
+        /* 页脚 */
+        .footer {
+            background: #1f2937;
+            color: #d1d5db;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+        .footer p {
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header class="header">
+        <div class="logo">
+            <img src="https://via.placeholder.com/32/1e40af/ffffff?text=G" alt="GTI Logo">
+            <h1>GTI集团</h1>
+        </div>
+        <div class="menu-btn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <!-- 英雄区 -->
+    <section class="hero">
+        <h2>国防装备</h2>
+        <p>包括装甲车辆、无人机系统、导弹系统、后勤装备等在内的综合防御解决方案，为全球客户提供可靠的防务技术支持。</p>
+        <div class="categories">
+            <button class="category-btn active">全部产品</button>
+            <button class="category-btn">装甲车辆</button>
+            <button class="category-btn">无人机系统</button>
+            <button class="category-btn">导弹系统</button>
+            <button class="category-btn">后勤装备</button>
+        </div>
+    </section>
+
+    <!-- 产品列表 -->
+    <section class="products">
+        <!-- 产品卡片 1：装甲运兵车 -->
+        <div class="product-card">
+            <img class="product-img" src="https://via.placeholder.com/640x480/111827/ffffff?text=Armored+Vehicle" alt="装甲运兵车">
+            <div class="product-info">
+                <h3>重型装甲运兵车 AV-88</h3>
+                <p class="desc">高防护级别的履带式装甲运兵车，适用于复杂地形与高强度战场环境，可快速部署步兵与作战装备。</p>
+                <div class="specs">
+                    <div class="spec-row">
+                        <span class="spec-label">防护等级</span>
+                        <span class="spec-value">STANAG 4569 Level 4</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">最大速度</span>
+                        <span class="spec-value">100 km/h</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">载员</span>
+                        <span class="spec-value">2+10人</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">续航里程</span>
+                        <span class="spec-value">600 km</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 产品卡片 2：察打一体无人机 -->
+        <div class="product-card">
+            <img class="product-img" src="https://via.placeholder.com/640x480/111827/ffffff?text=UAV" alt="察打一体无人机">
+            <div class="product-info">
+                <h3>察打一体无人机 UH-12</h3>
+                <p class="desc">长航时中高空察打一体无人机，支持多任务载荷与精确打击能力，适用于边境巡逻与反恐作战。</p>
+                <div class="specs">
+                    <div class="spec-row">
+                        <span class="spec-label">最大续航</span>
+                        <span class="spec-value">35 小时</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">实用升限</span>
+                        <span class="spec-value">9000 m</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">最大载荷</span>
+                        <span class="spec-value">450 kg</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">打击精度</span>
+                        <span class="spec-value">CEP < 1.5 m</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 产品卡片 3：战术导弹系统 -->
+        <div class="product-card">
+            <img class="product-img" src="https://via.placeholder.com/640x480/111827/ffffff?text=Missile+System" alt="战术导弹系统">
+            <div class="product-info">
+                <h3>战术导弹系统 MS-7</h3>
+                <p class="desc">机动式近程战术导弹系统，具备快速反应与高突防能力，可对地面目标实施精确打击。</p>
+                <div class="specs">
+                    <div class="spec-row">
+                        <span class="spec-label">最大射程</span>
+                        <span class="spec-value">300 km</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">准备时间</span>
+                        <span class="spec-value">≤ 10 分钟</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">命中精度</span>
+                        <span class="spec-value">CEP < 5 m</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">机动方式</span>
+                        <span class="spec-value">轮式/履带式</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 产品卡片 4：后勤保障方舱 -->
+        <div class="product-card">
+            <img class="product-img" src="https://via.placeholder.com/640x480/111827/ffffff?text=Logistics+Module" alt="后勤保障方舱">
+            <div class="product-info">
+                <h3>模块化后勤保障方舱 LM-20</h3>
+                <p class="desc">可快速部署的多功能后勤方舱，集成医疗救护、装备维修与物资存储功能，提升战场保障效率。</p>
+                <div class="specs">
+                    <div class="spec-row">
+                        <span class="spec-label">方舱尺寸</span>
+                        <span class="spec-value">6.0m × 2.4m × 2.6m</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">部署时间</span>
+                        <span class="spec-value">≤ 30 分钟</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">供电能力</span>
+                        <span class="spec-value">10 kW 持续供电</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">环境适应性</span>
+                        <span class="spec-value">-40℃ ~ +55℃</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 你可以无限复制上面的 .product-card 模块，生成更多产品页面 -->
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>© 2025 GTI Group. All rights reserved. For defense and security solutions only.</p>
+    </footer>
+</body>
+</html>
